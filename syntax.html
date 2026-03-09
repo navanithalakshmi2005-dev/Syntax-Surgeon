@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Syntax Checker</h2>
+
+<textarea id="code" rows="10" cols="40"></textarea><br><br>
+
+<button onclick="check()">Check Syntax</button>
+
+<p id="result"></p>
+
+<script>
+function check() {
+  let code = document.getElementById("code").value;
+
+  try {
+    new Function(code);
+    document.getElementById("result").innerHTML = "No Syntax Error";
+  }
+  catch(err) {
+    document.getElementById("result").innerHTML = err.message;
+  }
+}
+</script>
+
+</body>
+</html>
